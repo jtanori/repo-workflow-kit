@@ -1,0 +1,91 @@
+{
+  "name": "pnpm",
+  "description": "pnpm/Node adapter: corepack install, script-based verify commands, npm + github-actions Dependabot updates, and JS/TS CodeQL defaults.",
+  "defaults": {
+    "stack": {
+      "packageManager": "pnpm",
+      "languages": ["javascript", "typescript"],
+      "nodeVersion": "20"
+    },
+    "commands": {
+      "install": "pnpm install --frozen-lockfile",
+      "verify": "pnpm verify"
+    },
+    "verifyCommands": [
+      { "name": "Typecheck", "run": "pnpm typecheck" },
+      { "name": "Lint", "run": "pnpm lint" },
+      { "name": "Tests", "run": "pnpm test" },
+      { "name": "Build", "run": "pnpm build" }
+    ],
+    "ciEnvVars": {},
+    "hooks": {
+      "ciServices": [],
+      "database": null
+    },
+    "issueAreas": [
+      "application",
+      "shared packages",
+      "ci / workflows",
+      "docs",
+      "dependencies / security"
+    ],
+    "codeqlLanguages": ["javascript-typescript"],
+    "dependabotUpdates": [
+      {
+        "ecosystem": "npm",
+        "directory": "/",
+        "schedule": "weekly",
+        "day": "monday",
+        "limit": 5,
+        "group": "npm-minor-patch"
+      },
+      {
+        "ecosystem": "github-actions",
+        "directory": "/",
+        "schedule": "weekly",
+        "day": "monday",
+        "limit": 5,
+        "group": "actions-minor-patch"
+      }
+    ],
+    "criticalPaths": [
+      "/.github/workflows/**",
+      "/.github/ISSUE_TEMPLATE/**",
+      "/.github/PULL_REQUEST_TEMPLATE.md",
+      "/scripts/**",
+      "/package.json",
+      "/pnpm-workspace.yaml",
+      "/pnpm-lock.yaml",
+      "/docs/definition-of-done.md",
+      "/docs/workflow-plan.md",
+      "/docs/operations/repository-security.md",
+      "/SECURITY.md",
+      "/CODEOWNERS",
+      "/.coderabbit.yaml"
+    ],
+    "coderabbitPathFilters": [
+      "!**/node_modules/**",
+      "!**/dist/**",
+      "!**/build/**",
+      "!**/coverage/**",
+      "!pnpm-lock.yaml"
+    ],
+    "coderabbitPathInstructionFiles": [
+      {
+        "path": "**/*",
+        "file": "core/partials/coderabbit-scope-instructions.md"
+      },
+      {
+        "path": "**/package.json",
+        "file": "adapters/pnpm/partials/coderabbit-package-json.md"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "target": ".github/workflows/ci.yml",
+      "template": "adapters/pnpm/.github/workflows/ci.yml",
+      "kind": "file"
+    }
+  ]
+}

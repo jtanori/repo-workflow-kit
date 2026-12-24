@@ -1,0 +1,1 @@
+- Dependency and script hygiene: if package.json scripts change, keep scripts/verify.sh, .github/workflows/ci.yml, and scripts/check-workflow.sh in sync with .workflow-kit.json verifyCommands. Flag lockfile/package.json mismatches, unpinned lifecycle/install scripts that execute remote code, and dependency changes that expand network or execution surface without review.

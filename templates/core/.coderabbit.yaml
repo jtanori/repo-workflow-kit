@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+
+# Keep under 250 chars (CodeRabbit enforces a strict schema limit here)
+tone_instructions: "Be concise and technical. Report only concrete bugs, security flaws, auth bypasses, data-isolation leaks, race conditions, migration hazards, and performance bottlenecks. Skip style nitpicks."
+
+reviews:
+  # "chill" suppresses low-value nitpicks; path_instructions enforce scope discipline
+  profile: "chill"
+  # Keep reviews advisory so findings outside the linked issue scope do not block progress
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  changed_files_summary: false
+  abort_on_close: true
+
+  auto_review:
+    enabled: true
+    # Review on PR open; use explicit/incremental review on later pushes
+    auto_incremental_review: false
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+
+  path_filters:
+{{#each coderabbitPathFilters}}    - {{valueYaml}}
+{{/each}}
+  path_instructions:
+{{#each coderabbitPathInstructions}}    - path: {{pathYaml}}
+      instructions: |
+{{instructionsIndented}}
+{{/each}}
+  tools:
+    eslint:
+      enabled: false
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
+    yamllint:
+      enabled: false
+    gitleaks:
+      enabled: true
+    semgrep:
+      enabled: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "auto"
+  issues:
+    scope: "auto"
+  pull_requests:
+    scope: "auto"
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "AGENTS.md"
+      - "docs/definition-of-done.md"
+      - "docs/workflow-plan.md"

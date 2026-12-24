@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [{{project.defaultBranch}}]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+{{#if ciEnvYaml}}
+    env:
+{{ciEnvYaml}}
+{{/if}}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: {{nodeVersion}}
+
+      - name: Enable pnpm via corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: {{commands.install}}
+{{#each verifyCommands}}      - name: {{nameYaml}}
+        run: {{runYaml}}
+{{/each}}      - name: Workflow checks
+        run: ./scripts/check-workflow.sh
