@@ -1,0 +1,39 @@
+{
+  "name": "repo-workflow-kit",
+  "version": "0.1.0",
+  "description": "Reusable workflow, repository-hardening, and agent-process kit for solo-maintainer repositories.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "workflow-kit": "bin/workflow-kit.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/",
+    "skills/",
+    "docs/",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:benchmark": "node --test tests/benchmark.test.mjs",
+    "verify": "bash scripts/verify.sh",
+    "check:workflow": "bash scripts/check-workflow.sh",
+    "check:selftest": "node scripts/pr-scope-selftest.mjs",
+    "check:secrets": "node scripts/secret-scan.mjs"
+  },
+  "keywords": [
+    "workflow",
+    "templates",
+    "github-actions",
+    "code-review",
+    "repository-hardening"
+  ],
+  "license": "MIT"
+}

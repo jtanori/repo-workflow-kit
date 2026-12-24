@@ -1,0 +1,17 @@
+version: 2
+updates:
+{{#each dependabotUpdates}}  - package-ecosystem: "{{ecosystem}}"
+    directory: "{{directory}}"
+    schedule:
+      interval: "{{schedule}}"
+      day: "{{day}}"
+    open-pull-requests-limit: {{limit}}
+    groups:
+      {{group}}:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+{{/each}}

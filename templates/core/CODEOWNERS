@@ -1,0 +1,13 @@
+# CODEOWNERS — repository maintainers.
+# Critical paths document review intent; the real protection is the
+# {{project.defaultBranch}} ruleset (required checks + conversation resolution;
+# see docs/operations/repository-security.md).
+#
+# With a single maintainer every path points to {{ownerHandle}}. Order matters:
+# specific patterns must come BEFORE the default '*' rule (last match wins).
+
+# CI, workflow, security, and release machinery (critical paths)
+{{#each codeownersCriticalEntries}}{{pattern}} {{ownerHandle}}
+{{/each}}
+# Default: any other change
+{{codeownersDefaultPattern}} {{ownerHandle}}

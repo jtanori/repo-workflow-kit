@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Definition of Done and workflow plan
+    url: https://github.com/jtanori/repo-workflow-kit/blob/main/docs/definition-of-done.md
+    about: Read the Definition of Done before opening an issue or pull request.
+  - name: Security policy
+    url: https://github.com/jtanori/repo-workflow-kit/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately; do not open a public issue.
