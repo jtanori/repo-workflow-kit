@@ -30,7 +30,10 @@ License: **MIT** (see [LICENSE](LICENSE), copyright 2026 jtanori).
 
 ## Quick start
 
-GitHub-first distribution (no npm publish yet):
+GitHub-first distribution (no npm publish yet). `package.json` keeps
+`"private": true` to prevent accidental npm publishing; npm's `private` flag
+does not block `npx github:...` (git/pack installs), which remains the
+supported distribution path until a publish decision is made.
 
 ```bash
 # read-only gap report (detects preset when .workflow-kit.json is absent)
