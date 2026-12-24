@@ -1,0 +1,22 @@
+# CODEOWNERS — repository maintainers.
+# Critical paths document review intent; the real protection is the
+# main ruleset (required checks + conversation resolution;
+# see docs/operations/repository-security.md).
+#
+# With a single maintainer every path points to @jtanori. Order matters:
+# specific patterns must come BEFORE the default '*' rule (last match wins).
+
+# CI, workflow, security, and release machinery (critical paths)
+/.github/workflows/** @jtanori
+/.github/ISSUE_TEMPLATE/** @jtanori
+/.github/PULL_REQUEST_TEMPLATE.md @jtanori
+/scripts/** @jtanori
+/docs/definition-of-done.md @jtanori
+/docs/workflow-plan.md @jtanori
+/docs/operations/repository-security.md @jtanori
+/SECURITY.md @jtanori
+/CODEOWNERS @jtanori
+/.coderabbit.yaml @jtanori
+
+# Default: any other change
+* @jtanori

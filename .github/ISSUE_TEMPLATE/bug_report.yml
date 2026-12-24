@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a reproducible bug in repo-workflow-kit
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is broken, in one or two sentences.
+      placeholder: "Example: <screen/command> returns the wrong result when ..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, including environment and test data.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: "File and line, logs, screenshot, or query that supports the diagnosis."
+      placeholder: "Example: src/example.ts:42 — ..."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - application
+        - ci / workflows
+        - docs
+        - dependencies / security
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: "Reproducible locally or in the deployed environment (state which)"
+        - label: "Includes verifiable acceptance criteria"
+        - label: "Does not include secrets, credentials, or real customer data"

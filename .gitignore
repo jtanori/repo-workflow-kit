@@ -8,3 +8,6 @@ playwright-report/
 .idea/
 .vscode/
 *.tsbuildinfo
+
+# Local-only agent verification policy (machine-specific, never commit)
+.agent-local.md
