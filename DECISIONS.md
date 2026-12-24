@@ -8,7 +8,7 @@
 | v0 presets | `generic` core + `pnpm` adapter first |
 | Later adapters | `next-dashboard`, `postgres-api`, `rust`, `go`, `python`, `docker/deploy` |
 | Composition | Canonical kit repo + Node CLI (`init`/`audit`/`sync`) + agent skill + optional generated template repo |
-| License | **TBD — confirm with maintainer (MIT suggested)** |
+| License | **MIT** (decided by maintainer; see `LICENSE`, copyright jtanori 2026). Optional `LICENSE` template for target repos still flags the choice instead of inventing one. |
 | Local verification | Optional untracked `.agent-local.md`; CI is authoritative for full gates |
 | Reference repo | `jtanori/asistente` (extract generic practices; never copy product/domain code) |
 | Pre-hardening benchmark | `asistente` branch `snapshot/pre-kit-hardening` created before hardening PR #87; kit audit should detect and propose the same security/hardening items |
