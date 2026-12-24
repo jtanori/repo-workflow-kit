@@ -1,0 +1,25 @@
+{
+  "files": {
+    ".coderabbit.yaml": "8f45b9d03c92",
+    ".github/dependabot.yml": "27d73d64e764",
+    ".github/ISSUE_TEMPLATE/bug_report.yml": "15ec35b1b868",
+    ".github/ISSUE_TEMPLATE/config.yml": "81bf56ad71d6",
+    ".github/ISSUE_TEMPLATE/feature_request.yml": "488556e375e6",
+    ".github/PULL_REQUEST_TEMPLATE.md": "b33168497b4c",
+    ".github/workflows/ci.yml": "a465ec9b85eb",
+    ".github/workflows/pr-scope.yml": "a49e744265d7",
+    ".gitignore": "a8abb2975ecd",
+    ".workflow-kit.json": "0072d2a57f2f",
+    "AGENTS.md": "c61ba5625ef9",
+    "CODEOWNERS": "a7e5c8c14394",
+    "docs/agent-local.example.md": "c80176c3aee7",
+    "docs/definition-of-done.md": "fbcc103a83f4",
+    "docs/operations/repository-security.md": "d7222d1f36c5",
+    "docs/workflow-plan.md": "2c354fe2eb5e",
+    "scripts/check-workflow.sh": "13caa906706d",
+    "scripts/pr-scope-selftest.mjs": "db97a09b6cec",
+    "scripts/secret-scan.mjs": "d795e0c39e84",
+    "scripts/verify.sh": "e9b726a70733",
+    "SECURITY.md": "48ab91f6f439"
+  }
+}
